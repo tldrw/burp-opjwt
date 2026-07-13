@@ -36,3 +36,8 @@ shadowJar {
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
+
+// 确保 build 任务始终生成包含依赖的 shadow JAR
+tasks.build {
+    dependsOn shadowJar
+}

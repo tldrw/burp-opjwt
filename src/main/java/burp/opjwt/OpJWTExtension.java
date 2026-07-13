@@ -29,6 +29,7 @@ public class OpJWTExtension implements BurpExtension {
         this.api = api;
         api.extension().setName("OpJWT");
 
+        ConfigManager.extractDefaultDictionary();
         this.config = ConfigManager.loadConfig();
         api.logging().logToOutput("Configuration loaded. Dictionary: " + config.getDictionaryPath());
         

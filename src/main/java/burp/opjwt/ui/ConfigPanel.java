@@ -48,8 +48,8 @@ public class ConfigPanel extends JPanel {
         logPathField = new JTextField(config.getLogPath());
         add(logPathField, gbc);
         gbc.gridx = 2; gbc.weightx = 0;
-        JButton browseLogBtn = new JButton("Browse Dir...");
-        browseLogBtn.addActionListener(e -> browseFile(logPathField, JFileChooser.DIRECTORIES_ONLY, "jwt_crack_report.yaml"));
+        JButton browseLogBtn = new JButton("Browse...");
+        browseLogBtn.addActionListener(e -> browseFile(logPathField, JFileChooser.DIRECTORIES_ONLY, "opjwt_log.yaml"));
         add(browseLogBtn, gbc);
 
         // 4. 配置保存按钮

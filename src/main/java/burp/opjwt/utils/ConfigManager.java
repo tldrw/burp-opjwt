@@ -20,17 +20,72 @@ public class ConfigManager {
 
     public static Config loadConfig() {
         File file = new File(CONFIG_FILE);
+        Config config;
         if (!file.exists()) {
-            return new Config();
+            config = new Config();
+        } else {
+            try (InputStreamReader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
+                // 显式指定 Constructor 以确保正确映射到 Config 类
+                Yaml yaml = new Yaml(new Constructor(Config.class, new LoaderOptions()));
+                config = yaml.load(reader);
+                if (config == null) {
+                    config = new Config();
+                }
+            } catch (Exception e) {
+                System.err.println("Failed to load config from " + CONFIG_FILE + ": " + e.getMessage());
+                config = new Config();
+            }
         }
-        try (InputStreamReader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
-            // 显式指定 Constructor 以确保正确映射到 Config 类
-            Yaml yaml = new Yaml(new Constructor(Config.class, new LoaderOptions()));
-            Config config = yaml.load(reader);
-            return config != null ? config : new Config();
-        } catch (Exception e) {
-            System.err.println("Failed to load config from " + CONFIG_FILE + ": " + e.getMessage());
-            return new Config();
+
+        // 默认值补全
+        if (config.getDictionaryPath() == null || config.getDictionaryPath().trim().isEmpty()) {
+            config.setDictionaryPath(getExtensionDir() + File.separator + "jwt.txt");
+        }
+        if (config.getLogPath() == null || config.getLogPath().trim().isEmpty()) {
+            config.setLogPath(getExtensionDir() + File.separator + "opjwt_log.yaml");
+        }
+
+        return config;
+    }
+
+    public static String getExtensionDir() {
+        return CONFIG_DIR;
+    }
+
+    public static void extractDefaultDictionary() {
+        String extDir = getExtensionDir();
+        try {
+            Path dirPath = Paths.get(extDir);
+            if (!Files.exists(dirPath)) {
+                Files.createDirectories(dirPath);
+            }
+        } catch (IOException e) {
+            System.err.println("Failed to create configuration directory: " + e.getMessage());
+        }
+        File targetFile = new File(extDir, "jwt.txt");
+        if (!targetFile.exists()) {
+            try (InputStream in = ConfigManager.class.getResourceAsStream("/jwt.txt")) {
+                if (in == null) {
+                    System.err.println("Default dictionary resource '/jwt.txt' not found in jar.");
+                    writeFallbackDictionary(targetFile);
+                    return;
+                }
+                Files.copy(in, targetFile.toPath());
+                System.out.println("Extracted default dictionary to: " + targetFile.getAbsolutePath());
+            } catch (Exception e) {
+                System.err.println("Failed to extract default dictionary: " + e.getMessage());
+                writeFallbackDictionary(targetFile);
+            }
+        }
+    }
+
+    private static void writeFallbackDictionary(File targetFile) {
+        String fallbackData = "123456\nsecret\nadmin\npassword\njwt\nkey\n12345678\n";
+        try {
+            Files.write(targetFile.toPath(), fallbackData.getBytes(StandardCharsets.UTF_8));
+            System.out.println("Created fallback dictionary at: " + targetFile.getAbsolutePath());
+        } catch (IOException e) {
+            System.err.println("Failed to write fallback dictionary: " + e.getMessage());
         }
     }
 
