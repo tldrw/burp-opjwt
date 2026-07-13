@@ -222,12 +222,16 @@ public class DecodePanel extends JPanel {
         });
     }
 
-    public void setTokenAndSecret(String token, String secret) {
+    public void setTokenAndSecret(String token, String secret, String encoding) {
         isUpdating = true;
         try {
             tokenArea.setText(token != null ? token : "");
-            secretField.setText(secret != null ? secret : "");
-            encodingCombo.setSelectedIndex(0); // 默认 None
+            secretField.setText(secret != null && !secret.isEmpty() ? secret : "");
+            if (encoding != null && !encoding.isEmpty()) {
+                encodingCombo.setSelectedItem(encoding);
+            } else {
+                encodingCombo.setSelectedIndex(0);
+            }
         } finally {
             isUpdating = false;
         }

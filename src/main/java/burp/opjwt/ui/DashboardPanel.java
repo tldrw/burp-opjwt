@@ -58,7 +58,14 @@ public class DashboardPanel extends JPanel {
             if (selectedRow != -1) {
                 JWTRecord record = tableModel.getRecord(table.convertRowIndexToModel(selectedRow));
                 if (record != null) {
-                    decodePanel.setTokenAndSecret(record.getToken(), record.getSecret());
+                    String secret = record.getSecret();
+                    String encoding = record.getSecretEncoded();
+                    boolean cracked = secret != null && !secret.isEmpty() && encoding != null && !encoding.isEmpty();
+                    decodePanel.setTokenAndSecret(
+                        record.getToken(),
+                        cracked ? secret : "",
+                        cracked ? encoding : ""
+                    );
                     mainTab.setSelectedComponent(decodePanel);
                 }
             }
