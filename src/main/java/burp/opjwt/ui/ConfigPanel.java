@@ -24,7 +24,7 @@ public class ConfigPanel extends JPanel {
         gbc.gridx = 0; gbc.gridy = 0;
         add(new JLabel("BRUTE_MODE:"), gbc);
         gbc.gridx = 1; gbc.weightx = 1.0;
-        bruteModeBox = new JComboBox<>(new String[]{"ALL", "None", "Base64 (Enc)", "Base64 (Dec)", "MD5"});
+        bruteModeBox = new JComboBox<>(new String[]{"ALL", "UTF-8", "Base64 (Enc)", "Base64 (Dec)", "MD5"});
         bruteModeBox.setSelectedItem(config.getBruteMode());
         add(bruteModeBox, gbc);
         gbc.gridx = 2; gbc.weightx = 0;

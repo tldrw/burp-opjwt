@@ -4,7 +4,7 @@ plugins {
 }
 
 group 'burp.opjwt'
-version '1.0.0'
+version '1.0.3'
 
 // 设置 Java 兼容性为 17，确保在低版本 JRE 上也能加载
 sourceCompatibility = 17

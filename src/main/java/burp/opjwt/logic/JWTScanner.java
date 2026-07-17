@@ -99,10 +99,10 @@ public class JWTScanner {
         if ("none".equalsIgnoreCase(alg)) {
             long timeTaken = System.currentTimeMillis() - startTime;
             record.setSecret("N/A");
-            record.setSecretEncoded("None");
+            record.setSecretEncoded("UTF-8");
             record.setIssue("[+] Key found");
             tableModel.fireTableRowsUpdated(rowIndex, rowIndex);
-            ConfigManager.logResult(config.getLogPath(), record.getUrl(), record.getToken(), "None", "N/A");
+            ConfigManager.logResult(config.getLogPath(), record.getUrl(), record.getToken(), "UTF-8", "N/A");
             
             api.logging().logToOutput(String.format("[+] Finished ID: %d | Time: %dms | Result: Key found | Mode: None | Secret: N/A", record.getId(), timeTaken));
             return;
@@ -131,7 +131,7 @@ public class JWTScanner {
         String bruteMode = config.getBruteMode();
         List<String> encodingsToTry = new ArrayList<>();
         if ("ALL".equalsIgnoreCase(bruteMode)) {
-            encodingsToTry.addAll(Arrays.asList("None", "Base64 (Enc)", "Base64 (Dec)", "MD5"));
+            encodingsToTry.addAll(Arrays.asList("UTF-8", "Base64 (Enc)", "Base64 (Dec)", "MD5"));
         } else {
             encodingsToTry.add(bruteMode);
         }

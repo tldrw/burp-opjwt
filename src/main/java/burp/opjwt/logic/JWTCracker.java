@@ -63,8 +63,10 @@ public class JWTCracker {
                     return Base64.getDecoder().decode(cleanSecret);
                 case "MD5":
                     return md5(cleanSecret);
-                default: // None
+                case "UTF-8":
                     return cleanSecret.getBytes(StandardCharsets.UTF_8);
+                default:
+                    return null;
             }
         } catch (Exception e) {
             return null;

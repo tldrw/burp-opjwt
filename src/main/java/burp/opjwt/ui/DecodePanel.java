@@ -94,7 +94,7 @@ public class DecodePanel extends JPanel {
         JLabel formatLabel = new JLabel("Format:");
         formatLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
         secretConfigPanel.add(formatLabel);
-        encodingCombo = new JComboBox<>(new String[]{"None", "Base64 (Enc)", "Base64 (Dec)", "MD5"});
+        encodingCombo = new JComboBox<>(new String[]{"UTF-8", "Base64 (Enc)", "Base64 (Dec)", "MD5"});
         encodingCombo.setFont(new Font("SansSerif", Font.PLAIN, 11)); // 稍微减小下拉菜单字体以搭配紧凑布局
         secretConfigPanel.add(encodingCombo);
         statusAndConfigPanel.add(secretConfigPanel, BorderLayout.EAST);
