@@ -1,6 +1,6 @@
-package burp.opjwt.utils;
+package burp.opsjwt.utils;
 
-import burp.opjwt.model.Config;
+import burp.opsjwt.model.Config;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.LoaderOptions;
@@ -15,7 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class ConfigManager {
-    private static final String CONFIG_DIR = System.getProperty("user.home") + File.separator + ".config" + File.separator + "opjwt";
+    private static final String CONFIG_DIR = System.getProperty("user.home") + File.separator + ".config" + File.separator + "opsjwt";
     private static final String CONFIG_FILE = CONFIG_DIR + File.separator + "config.yaml";
 
     public static Config loadConfig() {
@@ -42,7 +42,7 @@ public class ConfigManager {
             config.setDictionaryPath(getExtensionDir() + File.separator + "jwt.txt");
         }
         if (config.getLogPath() == null || config.getLogPath().trim().isEmpty()) {
-            config.setLogPath(getExtensionDir() + File.separator + "opjwt_log.yaml");
+            config.setLogPath(getExtensionDir() + File.separator + "opsjwt_log.yaml");
         }
 
         return config;
@@ -98,7 +98,7 @@ public class ConfigManager {
             DumperOptions options = new DumperOptions();
             options.setDefaultFlowStyle(DumperOptions.FlowStyle.BLOCK);
             
-            // 使用 Representer 移除 YAML 中的 !!burp.opjwt.model.Config 标签
+            // 使用 Representer 移除 YAML 中的 !!burp.opsjwt.model.Config 标签
             Representer representer = new Representer(options);
             representer.addClassTag(Config.class, Tag.MAP);
             

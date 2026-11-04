@@ -1,4 +1,4 @@
-package burp.opjwt;
+package burp.opsjwt;
 
 import burp.api.montoya.BurpExtension;
 import burp.api.montoya.MontoyaApi;
@@ -8,17 +8,17 @@ import burp.api.montoya.http.handler.HttpResponseReceived;
 import burp.api.montoya.http.handler.RequestToBeSentAction;
 import burp.api.montoya.http.handler.ResponseReceivedAction;
 import burp.api.montoya.http.message.HttpRequestResponse;
-import burp.opjwt.logic.JWTScanner;
-import burp.opjwt.model.Config;
-import burp.opjwt.model.JWTTableModel;
-import burp.opjwt.ui.ConfigPanel;
-import burp.opjwt.ui.DashboardPanel;
-import burp.opjwt.ui.DecodePanel;
-import burp.opjwt.utils.ConfigManager;
+import burp.opsjwt.logic.JWTScanner;
+import burp.opsjwt.model.Config;
+import burp.opsjwt.model.JWTTableModel;
+import burp.opsjwt.ui.ConfigPanel;
+import burp.opsjwt.ui.DashboardPanel;
+import burp.opsjwt.ui.DecodePanel;
+import burp.opsjwt.utils.ConfigManager;
 
 import javax.swing.*;
 
-public class OpJWTExtension implements BurpExtension {
+public class OpsJWTExtension implements BurpExtension {
     private MontoyaApi api;
     private JWTScanner scanner;
     private JWTTableModel tableModel;
@@ -27,7 +27,7 @@ public class OpJWTExtension implements BurpExtension {
     @Override
     public void initialize(MontoyaApi api) {
         this.api = api;
-        api.extension().setName("OpJWT");
+        api.extension().setName("OpsJWT");
 
         ConfigManager.extractDefaultDictionary();
         this.config = ConfigManager.loadConfig();
@@ -45,7 +45,7 @@ public class OpJWTExtension implements BurpExtension {
         mainTab.addTab("Decode", decodePanel);
         mainTab.addTab("Config", new ConfigPanel(config));
 
-        api.userInterface().registerSuiteTab("OpJWT", mainTab);
+        api.userInterface().registerSuiteTab("OpsJWT", mainTab);
 
         api.http().registerHttpHandler(new HttpHandler() {
             @Override
@@ -60,6 +60,6 @@ public class OpJWTExtension implements BurpExtension {
             }
         });
 
-        api.logging().logToOutput("OpJWT loaded successfully.");
+        api.logging().logToOutput("OpsJWT loaded successfully.");
     }
 }

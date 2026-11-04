@@ -1,4 +1,4 @@
-package burp.opjwt.logic;
+package burp.opsjwt.logic;
 
 import java.util.Base64;
 import javax.crypto.Mac;

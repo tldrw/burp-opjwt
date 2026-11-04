@@ -1,15 +1,15 @@
-package burp.opjwt.logic;
+package burp.opsjwt.logic;
 
 import burp.api.montoya.MontoyaApi;
 import burp.api.montoya.http.message.HttpRequestResponse;
 import burp.api.montoya.http.message.requests.HttpRequest;
 import burp.api.montoya.http.message.responses.HttpResponse;
 import burp.api.montoya.scanner.audit.issues.AuditIssueSeverity;
-import burp.opjwt.model.JWTIssue;
-import burp.opjwt.model.JWTRecord;
-import burp.opjwt.model.JWTTableModel;
-import burp.opjwt.utils.ConfigManager;
-import burp.opjwt.model.Config;
+import burp.opsjwt.model.JWTIssue;
+import burp.opsjwt.model.JWTRecord;
+import burp.opsjwt.model.JWTTableModel;
+import burp.opsjwt.utils.ConfigManager;
+import burp.opsjwt.model.Config;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

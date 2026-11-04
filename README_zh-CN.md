@@ -1,10 +1,10 @@
-# OpJWT
+# OpsJWT
 
 [![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=flat&logo=openjdk)](https://adoptium.net/)
 [![Burp](https://img.shields.io/badge/Burp-Montoya%20API-orange?style=flat)](https://portswigger.net/burp)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-一款用于 JWT 安全评估的 Burp Suite 扩展。OpJWT 自动检测代理流量中的 JWT Token，支持解码、字典爆破及算法混淆攻击。
+一款用于 JWT 安全评估的 Burp Suite 扩展。OpsJWT 自动检测代理流量中的 JWT Token，支持解码、字典爆破及算法混淆攻击。
 
 [English](README.md) | 简体中文
 
@@ -34,21 +34,21 @@
 |---|---|---|
 | BRUTE_MODE | ALL | 爆破时使用的编码模式（ALL / None / Base64 (Enc) / Base64 (Dec) / MD5） |
 | Dictionary File Path | `jwt.txt` | 字典文件路径 |
-| Result Log Path | `opjwt_log.yaml` | 爆破结果日志路径 |
+| Result Log Path | `opsjwt_log.yaml` | 爆破结果日志路径 |
 
 ## 安装
 
 ### 下载
 
-从 [Releases](https://github.com/opsqw/burp-opjwt/releases) 页面获取最新的预构建 JAR，在 Burp Suite 的 **Extender** 标签页中加载即可。
+从 [Releases](https://github.com/opsqw/opsjwt/releases) 页面获取最新的预构建 JAR，在 Burp Suite 的 **Extender** 标签页中加载即可。
 
 ### 源码编译
 
 需要 JDK 17+ 和 Gradle。
 
 ```bash
-git clone https://github.com/opsqw/burp-opjwt.git
-cd burp-opjwt
+git clone https://github.com/opsqw/opsjwt.git
+cd opsjwt
 ./gradlew build
 ```
 

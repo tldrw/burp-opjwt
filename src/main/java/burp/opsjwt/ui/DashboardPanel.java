@@ -1,10 +1,10 @@
-package burp.opjwt.ui;
+package burp.opsjwt.ui;
 
 import burp.api.montoya.MontoyaApi;
 import burp.api.montoya.ui.editor.HttpRequestEditor;
 import burp.api.montoya.ui.editor.HttpResponseEditor;
-import burp.opjwt.model.JWTRecord;
-import burp.opjwt.model.JWTTableModel;
+import burp.opsjwt.model.JWTRecord;
+import burp.opsjwt.model.JWTTableModel;
 
 import javax.swing.*;
 import javax.swing.RowSorter.SortKey;

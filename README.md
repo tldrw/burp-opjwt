@@ -1,10 +1,10 @@
-# OpJWT
+# OpsJWT
 
 [![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=flat&logo=openjdk)](https://adoptium.net/)
 [![Burp](https://img.shields.io/badge/Burp-Montoya%20API-orange?style=flat)](https://portswigger.net/burp)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-A Burp Suite extension for JWT security assessment. OpJWT automatically detects JWT tokens in proxy traffic, decodes them, and performs dictionary-based secret cracking with algorithm confusion attack support.
+A Burp Suite extension for JWT security assessment. OpsJWT automatically detects JWT tokens in proxy traffic, decodes them, and performs dictionary-based secret cracking with algorithm confusion attack support.
 
 English | [简体中文](README_zh-CN.md)
 
@@ -34,21 +34,21 @@ Manual JWT analysis tool. Paste a token to instantly decode its header and paylo
 |---|---|---|
 | BRUTE_MODE | ALL | Which encodings to try (ALL / None / Base64 (Enc) / Base64 (Dec) / MD5) |
 | Dictionary File Path | `jwt.txt` | Path to the wordlist file |
-| Result Log Path | `opjwt_log.yaml` | Where to append cracking results |
+| Result Log Path | `opsjwt_log.yaml` | Where to append cracking results |
 
 ## Install
 
 ### Download
 
-Grab the latest pre-built JAR from the [Releases](https://github.com/opsqw/burp-opjwt/releases) page and load it in Burp Suite's **Extender** tab.
+Grab the latest pre-built JAR from the [Releases](https://github.com/opsqw/opsjwt/releases) page and load it in Burp Suite's **Extender** tab.
 
 ### Build from Source
 
 Requires JDK 17+ and Gradle.
 
 ```bash
-git clone https://github.com/opsqw/burp-opjwt.git
-cd burp-opjwt
+git clone https://github.com/opsqw/opsjwt.git
+cd opsjwt
 ./gradlew build
 ```
 

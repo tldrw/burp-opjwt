@@ -1,4 +1,4 @@
-package burp.opjwt.model;
+package burp.opsjwt.model;
 
 import burp.api.montoya.collaborator.Interaction;
 import burp.api.montoya.http.HttpService;

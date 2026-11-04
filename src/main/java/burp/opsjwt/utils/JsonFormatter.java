@@ -1,4 +1,4 @@
-package burp.opjwt.utils;
+package burp.opsjwt.utils;
 
 public class JsonFormatter {
     public static String format(String json) {

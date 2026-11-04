@@ -1,6 +1,6 @@
-package burp.opjwt.model;
+package burp.opsjwt.model;
 
-import burp.opjwt.utils.ConfigManager;
+import burp.opsjwt.utils.ConfigManager;
 import java.io.File;
 
 public class Config {
@@ -11,7 +11,7 @@ public class Config {
     public Config() {
         String extDir = ConfigManager.getExtensionDir();
         this.dictionaryPath = extDir + File.separator + "jwt.txt";
-        this.logPath = extDir + File.separator + "opjwt_log.yaml";
+        this.logPath = extDir + File.separator + "opsjwt_log.yaml";
     }
 
 

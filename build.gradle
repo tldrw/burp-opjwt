@@ -3,7 +3,7 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
-group 'burp.opjwt'
+group 'burp.opsjwt'
 version '1.0.3'
 
 // 设置 Java 兼容性为 17，确保在低版本 JRE 上也能加载
@@ -27,8 +27,8 @@ shadowJar {
     }
     manifest {
         attributes(
-            'Burp-Extension-Name': 'OpJWT',
-            'Burp-Extension-Description': 'OpJWT - A JWT security assessment tool using Montoya API.'
+            'Burp-Extension-Name': 'OpsJWT',
+            'Burp-Extension-Description': 'OpsJWT - A JWT security assessment tool using Montoya API.'
         )
     }
 }

@@ -1,7 +1,7 @@
-package burp.opjwt.ui;
+package burp.opsjwt.ui;
 
-import burp.opjwt.model.Config;
-import burp.opjwt.utils.ConfigManager;
+import burp.opsjwt.model.Config;
+import burp.opsjwt.utils.ConfigManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -49,7 +49,7 @@ public class ConfigPanel extends JPanel {
         add(logPathField, gbc);
         gbc.gridx = 2; gbc.weightx = 0;
         JButton browseLogBtn = new JButton("Browse...");
-        browseLogBtn.addActionListener(e -> browseFile(logPathField, JFileChooser.DIRECTORIES_ONLY, "opjwt_log.yaml"));
+        browseLogBtn.addActionListener(e -> browseFile(logPathField, JFileChooser.DIRECTORIES_ONLY, "opsjwt_log.yaml"));
         add(browseLogBtn, gbc);
 
         // 4. 配置保存按钮

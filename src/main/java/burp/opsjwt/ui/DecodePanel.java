@@ -1,7 +1,7 @@
-package burp.opjwt.ui;
+package burp.opsjwt.ui;
 
-import burp.opjwt.logic.JWTCracker;
-import burp.opjwt.utils.JsonFormatter;
+import burp.opsjwt.logic.JWTCracker;
+import burp.opsjwt.utils.JsonFormatter;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
